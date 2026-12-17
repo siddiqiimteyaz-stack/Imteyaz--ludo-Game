@@ -2,28 +2,35 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2466">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Imteyaz Ludo Game</title>
   <meta name="description" content="हंसी वाला लूडो - Hindi Ludo board game with animated character moods and vs Computer AI or Pass & Play multiplayer.">
   <meta property="og:title" content="Imteyaz Ludo Game">
   <meta property="og:description" content="हंसी वाला लूडो - Hindi Ludo board game with animated character moods and vs Computer AI or Pass & Play multiplayer.">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Top Navigation Bar -->
+  <!-- Compact Top App Bar -->
   <header class="topbar">
     <div class="topbar-brand">
-      <div class="topbar-logo">🎲</div>
+      <div class="topbar-logo" aria-hidden="true">🎲</div>
       <div class="topbar-title-box">
         <h1>IMTEYAZ LUDO</h1>
-        <span>हंसी वाला लूडो • animated moods</span>
+        <span>हंसी वाला लूडो</span>
       </div>
     </div>
     <div class="topbar-actions">
+      <button id="homeNavBtn" class="topbar-btn icon-only-mobile" style="display:none;" title="मुख्य मेन्यू">🏠 <span>मेन्यू</span></button>
       <button id="rulesBtn" class="topbar-btn" title="खेल के नियम">📖 <span>नियम</span></button>
-      <button id="bgmBtn" class="topbar-btn" title="संगीत चालू/बंद">🎵 <span>संगीत</span></button>
-      <button id="muteBtn" class="topbar-btn active" title="आवाज़ चालू/बंद">🔊 <span>आवाज़</span></button>
+      <button id="settingsBtn" class="topbar-btn" title="आवाज़ और सेटिंग्स">⚙️ <span>सेटिंग्स</span></button>
+      <button id="muteBtn" class="topbar-btn active" title="आवाज़ चालू/बंद">🔊 <span id="muteBtnLabel">आवाज़</span></button>
     </div>
   </header>
 
@@ -34,79 +41,93 @@
     <section id="modeScreen" class="modeScreen">
       <div class="mode-hero">
         <div class="mode-mascot-preview">
-          <div class="mini-mascot red"><div class="spriteInner sprite-red-khushi"></div></div>
-          <div class="mini-mascot green"><div class="spriteInner sprite-green-jeet"></div></div>
-          <div class="mini-mascot yellow"><div class="spriteInner sprite-yellow-khushi"></div></div>
-          <div class="mini-mascot blue"><div class="spriteInner sprite-blue-jeet"></div></div>
+          <div class="mini-mascot blue"><div class="spriteInner sprite-blue-jeet is-moving"></div></div>
+          <div class="mini-mascot red"><div class="spriteInner sprite-red-khushi is-moving"></div></div>
+          <div class="mini-mascot green"><div class="spriteInner sprite-green-jeet is-moving"></div></div>
+          <div class="mini-mascot yellow"><div class="spriteInner sprite-yellow-khushi is-moving"></div></div>
         </div>
         <h2>कैसे खेलना चाहते हैं?</h2>
-        <p>असली लूडो का मज़ा, हंसते-बोलते कैरेक्टरों के साथ!</p>
+        <p>बड़े बोर्ड, तेज़ चालें और दमदार साउंड के साथ असली लूडो!</p>
+      </div>
+
+      <!-- Career Stats Line (Clean Unboxed Typography) -->
+      <div id="careerStatsBar" class="career-stats-line">
+        <span>मैच: <strong id="statMatches">0</strong></span>
+        <span aria-hidden="true">·</span>
+        <span>जीत: <strong id="statWins">0</strong></span>
+        <span aria-hidden="true">·</span>
+        <span>गोटियाँ काटीं: <strong id="statCaptures">0</strong></span>
       </div>
 
       <div class="mode-cards">
-        <button id="vsAiBtn" class="mode-card-btn">
+        <button id="vsAiBtn" class="mode-card-btn primary-mode">
           <div class="mode-icon">🤖</div>
           <div class="mode-info">
             <h3>कंप्यूटर (AI) के खिलाफ़</h3>
-            <p>स्मार्ट रोबोट खिलाड़ियों के साथ खेलें — कभी भी, अकेले भी!</p>
+            <p>स्मार्ट कंप्यूटर खिलाड़ियों के साथ तेज़ और मज़ेदार मुकाबला</p>
           </div>
+          <div class="mode-arrow">▶</div>
         </button>
 
         <button id="pass4Btn" class="mode-card-btn">
           <div class="mode-icon">👨‍👩‍👧‍👦</div>
           <div class="mode-info">
-            <h3>दोस्तों के साथ (Pass & Play)</h3>
-            <p>एक ही मोबाइल पर बारी-बारी दोस्तों व परिवार के साथ खेलें</p>
+            <h3>दोस्तों के साथ (Pass &amp; Play)</h3>
+            <p>एक ही मोबाइल पर 2, 3 या 4 खिलाड़ियों के साथ खेलें</p>
           </div>
+          <div class="mode-arrow">▶</div>
         </button>
       </div>
+
+      <button id="installAppBtn" class="install-app-btn" style="display:none;">
+        📲 मोबाइल ऐप की तरह इंस्टॉल करें (ऑफ़लाइन भी खेलें)
+      </button>
     </section>
 
-    <!-- 2. Player Count & Setup Screen -->
+    <!-- 2. Player Count & Color Setup Screen -->
     <section id="playerCountScreen" class="modeScreen" style="display:none;">
       <div class="mode-hero">
-        <h2 id="setupScreenTitle">कितने खिलाड़ी खेलेंगे?</h2>
-        <p>अपनी पसंद के अनुसार बोर्ड चुनें</p>
+        <h2 id="setupScreenTitle">खेल सेटअप चुनें</h2>
+        <p>खिलाड़ियों की संख्या और अपना पसंदीदा रंग चुनें</p>
       </div>
 
-      <div class="player-count-grid">
-        <button class="playerCountBtn" data-count="2">
-          <span class="count-number">2</span>
-          <span class="count-label">खिलाड़ी</span>
-          <div class="color-dots">
-            <span class="color-dot red" title="लाल"></span>
-            <span class="color-dot yellow" title="पीला"></span>
-          </div>
-        </button>
-
-        <button class="playerCountBtn" data-count="3">
-          <span class="count-number">3</span>
-          <span class="count-label">खिलाड़ी</span>
-          <div class="color-dots">
-            <span class="color-dot red"></span>
-            <span class="color-dot green"></span>
-            <span class="color-dot yellow"></span>
-          </div>
-        </button>
-
-        <button class="playerCountBtn" data-count="4">
-          <span class="count-number">4</span>
-          <span class="count-label">खिलाड़ी</span>
-          <div class="color-dots">
-            <span class="color-dot red"></span>
-            <span class="color-dot green"></span>
-            <span class="color-dot yellow"></span>
-            <span class="color-dot blue"></span>
-          </div>
-        </button>
+      <!-- Human Color Picker (for AI mode) -->
+      <div id="colorPickerSection" class="setup-section">
+        <label class="setup-label">आपका रंग (Player 1):</label>
+        <div class="color-picker-row">
+          <button class="color-pick-btn selected" data-color="blue"><span class="cp-dot blue"></span>नीला</button>
+          <button class="color-pick-btn" data-color="red"><span class="cp-dot red"></span>लाल</button>
+          <button class="color-pick-btn" data-color="green"><span class="cp-dot green"></span>हरा</button>
+          <button class="color-pick-btn" data-color="yellow"><span class="cp-dot yellow"></span>पीला</button>
+        </div>
       </div>
 
-      <div id="aiDifficultySection" class="ai-difficulty-box">
-        <label>कंप्यूटर का स्तर (AI Level):</label>
+      <div id="aiDifficultySection" class="setup-section">
+        <label class="setup-label">कंप्यूटर का स्तर (AI Level):</label>
         <div class="ai-diff-options">
           <button class="diff-btn" data-diff="easy">🟢 सरल</button>
           <button class="diff-btn selected" data-diff="normal">🟡 सामान्य</button>
           <button class="diff-btn" data-diff="hard">🔴 प्रो</button>
+        </div>
+      </div>
+
+      <div class="setup-section">
+        <label class="setup-label">कितने खिलाड़ी खेलेंगे?</label>
+        <div class="player-count-grid">
+          <button class="playerCountBtn" data-count="2">
+            <span class="count-number">2</span>
+            <span class="count-label">खिलाड़ी</span>
+          </button>
+
+          <button class="playerCountBtn" data-count="3">
+            <span class="count-number">3</span>
+            <span class="count-label">खिलाड़ी</span>
+          </button>
+
+          <button class="playerCountBtn" data-count="4">
+            <span class="count-number">4</span>
+            <span class="count-label">खिलाड़ी</span>
+          </button>
         </div>
       </div>
 
@@ -116,156 +137,140 @@
     <!-- 3. Active Game Screen -->
     <section id="gameScreen" class="gameScreen" style="display:none;">
 
-      <!-- Champion in-game alert -->
-      <div id="championBanner" class="championBanner" style="display:none;"></div>
+      <div class="arena-main-column">
+        <!-- Champion in-game alert -->
+        <div id="championBanner" class="championBanner" style="display:none;"></div>
 
-      <!-- Top Players Stations (Red: Top-Left, Green: Top-Right matching Yard Quadrants) -->
-      <div class="players-bar players-bar-top">
-        <!-- RED Player Station (Top-Left Yard) -->
-        <div id="playerCard-red" class="player-card red">
-          <div class="player-avatar">
-            <div id="avatarSprite-red" class="spriteInner sprite-red-khushi"></div>
-            <div class="turn-pulse-ring"></div>
-          </div>
-          <div class="player-details">
-            <div class="player-name-row">
-              <span id="playerName-red" class="player-name">लाल (आप)</span>
-              <span class="turn-badge">टर्न</span>
+        <!-- TOP PLAYERS BAR (Red: Top-Left, Green: Top-Right) -->
+        <div class="players-bar players-bar-top">
+          <!-- RED Station -->
+          <div id="playerCard-red" class="player-card red left-side">
+            <div class="player-avatar">
+              <div id="avatarSprite-red" class="spriteInner sprite-red-khushi"></div>
             </div>
-            <div class="player-stats-row">
-              <span class="stat-chip" title="यार्ड में">🏠<span id="yardCount-red">4</span></span>
-              <span class="stat-chip" title="ट्रैक पर">🏃<span id="trackCount-red">0</span></span>
-              <span class="stat-chip" title="घर पहुंचे">🏆<span id="homeCount-red">0</span></span>
+            <div class="player-details">
+              <div class="player-name-row">
+                <span id="playerName-red" class="player-name">लाल</span>
+              </div>
+              <div class="token-pips" id="pips-red" aria-label="लाल गोटियाँ">
+                <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+              </div>
             </div>
-          </div>
-          <!-- Corner 3D Dice for Red -->
-          <div class="corner-dice-station" id="cornerDice-red">
-            <div id="diceFace-red" class="cornerDiceFace turn-red" title="लाल का पासा">
-              <div class="dot"></div>
+            <div class="corner-dice-station" id="cornerDice-red">
+              <div class="dice-turn-arrow" aria-hidden="true">◀</div>
+              <div class="dice-socket">
+                <div id="diceFace-red" class="cornerDiceFace turn-red" title="लाल का पासा"></div>
+              </div>
             </div>
-            <span class="dice-roll-prompt">पासा फेंकें</span>
+            <div id="bubble-red" class="player-bubble">मेरी बारी!</div>
           </div>
-          <div id="bubble-red" class="player-bubble">मेरी बारी!</div>
+
+          <!-- GREEN Station -->
+          <div id="playerCard-green" class="player-card green right-side">
+            <div class="corner-dice-station" id="cornerDice-green">
+              <div class="dice-socket">
+                <div id="diceFace-green" class="cornerDiceFace turn-green" title="हरे का पासा"></div>
+              </div>
+              <div class="dice-turn-arrow" aria-hidden="true">▶</div>
+            </div>
+            <div class="player-details align-right">
+              <div class="player-name-row">
+                <span id="playerName-green" class="player-name">हरा</span>
+              </div>
+              <div class="token-pips" id="pips-green" aria-label="हरी गोटियाँ">
+                <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+              </div>
+            </div>
+            <div class="player-avatar">
+              <div id="avatarSprite-green" class="spriteInner sprite-green-khushi"></div>
+            </div>
+            <div id="bubble-green" class="player-bubble">चलो खेलते हैं!</div>
+          </div>
         </div>
 
-        <!-- GREEN Player Station (Top-Right Yard) -->
-        <div id="playerCard-green" class="player-card green">
-          <div class="player-avatar">
-            <div id="avatarSprite-green" class="spriteInner sprite-green-khushi"></div>
-            <div class="turn-pulse-ring"></div>
-          </div>
-          <div class="player-details">
-            <div class="player-name-row">
-              <span id="playerName-green" class="player-name">हरा</span>
-              <span class="turn-badge">टर्न</span>
-            </div>
-            <div class="player-stats-row">
-              <span class="stat-chip" title="यार्ड में">🏠<span id="yardCount-green">4</span></span>
-              <span class="stat-chip" title="ट्रैक पर">🏃<span id="trackCount-green">0</span></span>
-              <span class="stat-chip" title="घर पहुंचे">🏆<span id="homeCount-green">0</span></span>
-            </div>
-          </div>
-          <!-- Corner 3D Dice for Green -->
-          <div class="corner-dice-station" id="cornerDice-green">
-            <div id="diceFace-green" class="cornerDiceFace turn-green" title="हरे का पासा">
-              <div class="dot"></div>
-            </div>
-            <span class="dice-roll-prompt">पासा फेंकें</span>
-          </div>
-          <div id="bubble-green" class="player-bubble">चलो खेलते हैं!</div>
-        </div>
-      </div>
-
-      <!-- Turn & Live Match Status Banner -->
-      <div class="match-status-bar">
-        <div class="turn-pill">
-          <span id="turnPlayerTag" class="turn-player-tag red">लाल</span>
-          <span id="turnActionHint" class="turn-action-hint">की बारी है</span>
-        </div>
-        <div id="messageText" class="messageText">🎲 कोने में दिए पासे पर टैप करें</div>
-        <div id="sixStreakBadge" class="six-streak-badge">2 छक्के!</div>
-      </div>
-
-      <!-- Authentic 15x15 Ludo Board -->
-      <div class="board-wrapper">
-        <div id="board" class="board"></div>
-      </div>
-
-      <!-- Bottom Players Stations (Blue: Bottom-Left, Yellow: Bottom-Right matching Yard Quadrants) -->
-      <div class="players-bar players-bar-bottom">
-        <!-- BLUE Player Station (Bottom-Left Yard) -->
-        <div id="playerCard-blue" class="player-card blue">
-          <div class="player-avatar">
-            <div id="avatarSprite-blue" class="spriteInner sprite-blue-khushi"></div>
-            <div class="turn-pulse-ring"></div>
-          </div>
-          <div class="player-details">
-            <div class="player-name-row">
-              <span id="playerName-blue" class="player-name">नीला</span>
-              <span class="turn-badge">टर्न</span>
-            </div>
-            <div class="player-stats-row">
-              <span class="stat-chip" title="यार्ड में">🏠<span id="yardCount-blue">4</span></span>
-              <span class="stat-chip" title="ट्रैक पर">🏃<span id="trackCount-blue">0</span></span>
-              <span class="stat-chip" title="घर पहुंचे">🏆<span id="homeCount-blue">0</span></span>
-            </div>
-          </div>
-          <!-- Corner 3D Dice for Blue -->
-          <div class="corner-dice-station" id="cornerDice-blue">
-            <div id="diceFace-blue" class="cornerDiceFace turn-blue" title="नीले का पासा">
-              <div class="dot"></div>
-            </div>
-            <span class="dice-roll-prompt">पासा फेंकें</span>
-          </div>
-          <div id="bubble-blue" class="player-bubble">तैयार हूँ!</div>
+        <!-- EDGE-TO-EDGE AUTHENTIC 15x15 LUDO BOARD -->
+        <div class="board-wrapper">
+          <div id="board" class="board"></div>
+          <div id="boardEffectsLayer" class="board-effects-layer"></div>
         </div>
 
-        <!-- YELLOW Player Station (Bottom-Right Yard) -->
-        <div id="playerCard-yellow" class="player-card yellow">
-          <div class="player-avatar">
-            <div id="avatarSprite-yellow" class="spriteInner sprite-yellow-khushi"></div>
-            <div class="turn-pulse-ring"></div>
-          </div>
-          <div class="player-details">
-            <div class="player-name-row">
-              <span id="playerName-yellow" class="player-name">पीला</span>
-              <span class="turn-badge">टर्न</span>
+        <!-- BOTTOM PLAYERS BAR (Blue: Bottom-Left, Yellow: Bottom-Right) -->
+        <div class="players-bar players-bar-bottom">
+          <!-- BLUE Station -->
+          <div id="playerCard-blue" class="player-card blue left-side">
+            <div class="player-avatar">
+              <div id="avatarSprite-blue" class="spriteInner sprite-blue-khushi"></div>
             </div>
-            <div class="player-stats-row">
-              <span class="stat-chip" title="यार्ड में">🏠<span id="yardCount-yellow">4</span></span>
-              <span class="stat-chip" title="ट्रैक पर">🏃<span id="trackCount-yellow">0</span></span>
-              <span class="stat-chip" title="घर पहुंचे">🏆<span id="homeCount-yellow">0</span></span>
+            <div class="player-details">
+              <div class="player-name-row">
+                <span id="playerName-blue" class="player-name">नीला (आप)</span>
+              </div>
+              <div class="token-pips" id="pips-blue" aria-label="नीली गोटियाँ">
+                <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+              </div>
             </div>
-          </div>
-          <!-- Corner 3D Dice for Yellow -->
-          <div class="corner-dice-station" id="cornerDice-yellow">
-            <div id="diceFace-yellow" class="cornerDiceFace turn-yellow" title="पीले का पासा">
-              <div class="dot"></div>
+            <div class="corner-dice-station" id="cornerDice-blue">
+              <div class="dice-turn-arrow" aria-hidden="true">◀</div>
+              <div class="dice-socket">
+                <div id="diceFace-blue" class="cornerDiceFace turn-blue" title="नीले का पासा"></div>
+              </div>
             </div>
-            <span class="dice-roll-prompt">पासा फेंकें</span>
+            <div id="bubble-blue" class="player-bubble">तैयार हूँ!</div>
           </div>
-          <div id="bubble-yellow" class="player-bubble">मज़ा आएगा!</div>
+
+          <!-- YELLOW Station -->
+          <div id="playerCard-yellow" class="player-card yellow right-side">
+            <div class="corner-dice-station" id="cornerDice-yellow">
+              <div class="dice-socket">
+                <div id="diceFace-yellow" class="cornerDiceFace turn-yellow" title="पीले का पासा"></div>
+              </div>
+              <div class="dice-turn-arrow" aria-hidden="true">▶</div>
+            </div>
+            <div class="player-details align-right">
+              <div class="player-name-row">
+                <span id="playerName-yellow" class="player-name">पीला</span>
+              </div>
+              <div class="token-pips" id="pips-yellow" aria-label="पीली गोटियाँ">
+                <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+              </div>
+            </div>
+            <div class="player-avatar">
+              <div id="avatarSprite-yellow" class="spriteInner sprite-yellow-khushi"></div>
+            </div>
+            <div id="bubble-yellow" class="player-bubble">मज़ा आएगा!</div>
+          </div>
         </div>
       </div>
 
-      <!-- Social / Comic Reaction Bar with Auto indicator (हंसी वाला लूडो) -->
-      <div class="reaction-bar">
-        <div class="auto-reaction-indicator" title="खेल के दौरान स्वचालित कॉमिक रिएक्शन चालू हैं">
-          <span class="pulse-green-dot"></span>
-          <span>🤖 ऑटो रिएक्शन चालू</span>
+      <!-- Bottom Status & Reactions Rail (Sidebar on Desktop, Compact Footer Strip on Mobile) -->
+      <aside class="arena-side-panel">
+        <div class="match-status-bar">
+          <span id="turnPlayerTag" class="turn-player-tag blue">नीला</span>
+          <div id="messageText" class="messageText">पासे पर टैप करें 🎲</div>
+          <div id="sixStreakBadge" class="six-streak-badge">2 छक्के!</div>
         </div>
-        <div class="reaction-chips-wrap">
-          <button class="reaction-chip" data-mood="khushi" data-text="हाहाहा! मज़ा आ गया! 😂">😂 हँसी</button>
-          <button class="reaction-chip" data-mood="gussa" data-text="अब देख तेरा क्या करता हूँ! 😡">😡 गुस्सा</button>
-          <button class="reaction-chip" data-mood="udaas" data-text="अरे यार! ये क्या हुआ! 😭">😭 रोना</button>
-          <button class="reaction-chip" data-mood="jeet" data-text="आज तो मैं ही जीतूँगा! 🕺">🕺 जश्न</button>
-          <button class="reaction-chip" data-mood="ladkhadana" data-text="भगवान, एक छक्का दिला दो! 🎲">🎲 दुआ</button>
-        </div>
-      </div>
 
-      <div class="controls">
-        <button id="restartBtn" class="restartBtn" style="background:#1e293b; border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:10px; color:#cbd5e1; font-size:13px; font-weight:600; cursor:pointer; width:100%; transition:all 0.2s;">🔄 खेल छोड़कर मुख्य मेन्यू पर जाएं</button>
-      </div>
+        <!-- Quick Comic Reaction Chips -->
+        <div class="reaction-bar">
+          <button class="reaction-chip" data-mood="khushi" data-text="हाहाहा! मज़ा आ गया! 😂" title="हँसी">😂<span>हँसी</span></button>
+          <button class="reaction-chip" data-mood="gussa" data-text="अब देख तेरा क्या करता हूँ! 😡" title="गुस्सा">😡<span>गुस्सा</span></button>
+          <button class="reaction-chip" data-mood="udaas" data-text="अरे यार! ये क्या हुआ! 😭" title="रोना">😭<span>रोना</span></button>
+          <button class="reaction-chip" data-mood="jeet" data-text="आज तो मैं ही जीतूँगा! 🕺" title="जश्न">🕺<span>जश्न</span></button>
+          <button class="reaction-chip" data-mood="ladkhadana" data-text="भगवान, एक छक्का दिला दो! 🙏" title="दुआ">🙏<span>दुआ</span></button>
+        </div>
+
+        <!-- Live Activity Feed (Desktop visible, hidden on compact mobile to keep board huge) -->
+        <div class="activity-feed-box">
+          <div class="activity-feed-header">
+            <span>लाइव गतिविधि</span>
+            <span id="autoMoveQuickLabel" class="activity-sub">ऑटो-चाल: चालू</span>
+          </div>
+          <ul id="activityLogList" class="activity-log-list">
+            <li>खेल शुरू होने के लिए तैयार है!</li>
+          </ul>
+        </div>
+      </aside>
+
     </section>
 
     <!-- 4. Final Results / Podium Screen -->
@@ -275,7 +280,6 @@
         <p>शानदार मुकाबला रहा — हंसी और जश्न के साथ!</p>
       </div>
 
-      <!-- 3D Victory Podium Display -->
       <div class="podium-display">
         <div class="podium-slot second">
           <div id="podiumChar-2" class="podium-character"><div class="spriteInner"></div></div>
@@ -294,7 +298,8 @@
       <div id="rankingList" class="rankingList"></div>
 
       <div class="final-action-btns">
-        <button id="finalRestartBtn" class="btn-primary">🔄 नया खेल शुरू करें</button>
+        <button id="playAgainSameBtn" class="btn-primary">🔄 फिर से खेलें</button>
+        <button id="finalRestartBtn" class="btn-secondary">🏠 मुख्य मेन्यू</button>
       </div>
     </section>
 
@@ -306,8 +311,73 @@
       <div id="comicMoodInner" class="spriteInner"></div>
     </div>
     <div class="comic-mood-text">
-      <h4 id="comicMoodTitle">लाल का रिएक्शन</h4>
-      <p id="comicMoodSubtitle">"मज़ा आ गया!"</p>
+      <h4 id="comicMoodTitle">रिएक्शन</h4>
+      <p id="comicMoodSubtitle">"मज़ा आ गया!"</p>
+    </div>
+  </div>
+
+  <!-- Settings & Loud Audio Drawer/Modal -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>⚙️ आवाज़ और गेम सेटिंग्स</h3>
+        <button id="closeSettingsBtn" class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <div class="setting-info">
+            <h4>🔊 आवाज़ की तेज़ी (Volume)</h4>
+            <p>मोबाइल स्पीकर के लिए तेज़ और साफ़ साउंड</p>
+          </div>
+          <div class="setting-control volume-control">
+            <input id="volumeSlider" type="range" min="10" max="100" value="100">
+            <span id="volumePercent" class="tabular-nums">100%</span>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <h4>🎵 बैकग्राउंड संगीत</h4>
+            <p>खेल के दौरान हल्का मज़ेदार संगीत</p>
+          </div>
+          <button id="settingsBgmToggle" class="toggle-btn">बंद</button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <h4>⚡ ऑटो-चाल (Smart Auto Move)</h4>
+            <p>जब केवल 1 ही गोटी चल सके तो अपने-आप चले</p>
+          </div>
+          <button id="settingsAutoMoveToggle" class="toggle-btn active">चालू</button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <h4>📳 वाइब्रेशन (Haptics)</h4>
+            <p>पासा फेंकने और गोटी काटने पर हल्का झटका</p>
+          </div>
+          <button id="settingsVibToggle" class="toggle-btn active">चालू</button>
+        </div>
+
+        <button id="testSoundBtn" class="btn-primary" style="width:100%; margin-top:12px;">🔔 साउंड टेस्ट करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Exit Modal -->
+  <div id="exitConfirmModal" class="modal-backdrop">
+    <div class="modal-dialog compact-modal">
+      <div class="modal-header">
+        <h3>🏠 खेल छोड़ें?</h3>
+        <button id="closeExitModalBtn" class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom:16px;">क्या आप वाकई चल रहा खेल छोड़कर मुख्य मेन्यू पर जाना चाहते हैं?</p>
+        <div class="final-action-btns">
+          <button id="cancelExitBtn" class="btn-secondary" style="flex:1;">नहीं, खेलें</button>
+          <button id="confirmExitBtn" class="btn-danger" style="flex:1;">हाँ, मेन्यू जाएं</button>
+        </div>
+      </div>
     </div>
   </div>
 

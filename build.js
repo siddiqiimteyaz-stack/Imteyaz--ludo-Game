@@ -16,7 +16,8 @@ const filesToCopy = [
   "index.html",
   "style.css",
   "game.js",
-  "metadata.json"
+  "metadata.json",
+  "sw.js"
 ];
 
 // Add all PNG sprite image files

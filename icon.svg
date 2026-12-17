@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d2c7a"/>
+      <stop offset="100%" stop-color="#071640"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe066"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <rect x="48" y="48" width="416" height="416" rx="64" fill="#ffffff" stroke="url(#gold)" stroke-width="18"/>
+  <!-- 4 Ludo Quadrants -->
+  <rect x="64" y="64" width="176" height="176" rx="34" fill="#e53935"/>
+  <rect x="272" y="64" width="176" height="176" rx="34" fill="#2e7d32"/>
+  <rect x="64" y="272" width="176" height="176" rx="34" fill="#1565c0"/>
+  <rect x="272" y="272" width="176" height="176" rx="34" fill="#fbc02d"/>
+  <!-- Inner circles -->
+  <circle cx="152" cy="152" r="44" fill="#ffffff" opacity="0.92"/>
+  <circle cx="360" cy="152" r="44" fill="#ffffff" opacity="0.92"/>
+  <circle cx="152" cy="360" r="44" fill="#ffffff" opacity="0.92"/>
+  <circle cx="360" cy="360" r="44" fill="#ffffff" opacity="0.92"/>
+  <!-- Center Crown / Die -->
+  <rect x="196" y="196" width="120" height="120" rx="28" fill="#ffffff" stroke="#0f172a" stroke-width="10"/>
+  <circle cx="232" cy="232" r="13" fill="#e53935"/>
+  <circle cx="280" cy="232" r="13" fill="#2e7d32"/>
+  <circle cx="256" cy="256" r="14" fill="#0f172a"/>
+  <circle cx="232" cy="280" r="13" fill="#1565c0"/>
+  <circle cx="280" cy="280" r="13" fill="#f59e0b"/>
+</svg>
