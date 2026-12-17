@@ -4,15 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0b2466">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Imteyaz Ludo">
   <title>Imteyaz Ludo Game</title>
   <meta name="description" content="हंसी वाला लूडो - Hindi Ludo board game with animated character moods and vs Computer AI or Pass & Play multiplayer.">
   <meta property="og:title" content="Imteyaz Ludo Game">
   <meta property="og:description" content="हंसी वाला लूडो - Hindi Ludo board game with animated character moods and vs Computer AI or Pass & Play multiplayer.">
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -424,6 +427,27 @@
             <p>जिस खिलाड़ी की सभी 4 गोटियाँ सबसे पहले केंद्र (Home) में पहुँचती हैं, वह विजेता बनता है।</p>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offline Mode Banner -->
+  <div id="offlineBanner" class="offline-banner" style="display:none;" role="status" aria-live="polite">
+    📴 ऑफ़लाइन मोड — बिना इंटरनेट के भी खेल चालू है
+  </div>
+
+  <!-- iOS Safari Install Guide Modal -->
+  <div id="iosInstallModal" class="modal-backdrop">
+    <div class="modal-dialog compact-modal">
+      <div class="modal-header">
+        <h3>📲 iPhone / iPad पर इंस्टॉल करें</h3>
+        <button id="closeIosInstallBtn" class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom:10px;">ऐप को होम स्क्रीन पर जोड़कर बिना इंटरनेट के फुल-स्क्रीन खेलें:</p>
+        <p style="margin-bottom:8px;">1. नीचे Safari बार में <strong>Share (⬆️)</strong> बटन दबाएं।</p>
+        <p style="margin-bottom:14px;">2. नीचे स्क्रॉल करके <strong>Add to Home Screen</strong> चुनें।</p>
+        <button id="doneIosInstallBtn" class="btn-primary" style="width:100%;">समझ गया</button>
       </div>
     </div>
   </div>

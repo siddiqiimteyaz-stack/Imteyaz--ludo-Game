@@ -1701,30 +1701,67 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
-// PWA Service Worker & Install Prompt
+// PWA Service Worker, Offline Indicator & Install Prompt (Android/Desktop + iOS)
 let deferredInstallPrompt = null;
 const installAppBtn = document.getElementById("installAppBtn");
+const offlineBanner = document.getElementById("offlineBanner");
+const iosInstallModal = document.getElementById("iosInstallModal");
+
+function updateOnlineIndicator() {
+  if (!offlineBanner) return;
+  offlineBanner.style.display = navigator.onLine ? "none" : "block";
+}
+window.addEventListener("online", updateOnlineIndicator);
+window.addEventListener("offline", updateOnlineIndicator);
+updateOnlineIndicator();
+
+const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+const isIOSDevice = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+
+if (!isStandalone && isIOSDevice && installAppBtn) {
+  installAppBtn.textContent = "📲 iPhone पर इंस्टॉल करें (ऑफ़लाइन भी खेलें)";
+  installAppBtn.style.display = "block";
+}
 
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
-  if (installAppBtn) installAppBtn.style.display = "block";
+  if (!isStandalone && installAppBtn) {
+    installAppBtn.textContent = "📲 मोबाइल ऐप की तरह इंस्टॉल करें (ऑफ़लाइन भी खेलें)";
+    installAppBtn.style.display = "block";
+  }
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  if (installAppBtn) installAppBtn.style.display = "none";
 });
 
 if (installAppBtn) {
   installAppBtn.addEventListener("click", async () => {
-    if (!deferredInstallPrompt) return;
-    deferredInstallPrompt.prompt();
-    await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    installAppBtn.style.display = "none";
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installAppBtn.style.display = "none";
+    } else if (isIOSDevice && iosInstallModal) {
+      iosInstallModal.classList.add("show");
+    }
+  });
+}
+
+if (iosInstallModal) {
+  document.getElementById("closeIosInstallBtn")?.addEventListener("click", () => iosInstallModal.classList.remove("show"));
+  document.getElementById("doneIosInstallBtn")?.addEventListener("click", () => iosInstallModal.classList.remove("show"));
+  iosInstallModal.addEventListener("click", (e) => {
+    if (e.target === iosInstallModal) iosInstallModal.classList.remove("show");
   });
 }
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
+  navigator.serviceWorker.register("/sw.js", { scope: "/" })
+    .then((reg) => { reg.update().catch(() => {}); })
+    .catch(() => {});
 }
 
 window.addEventListener("resize", () => {

@@ -2,8 +2,6 @@
    🎲 IMTEYAZ LUDO — हंसी वाला लूडो (No.1 Mobile & Desktop Arena)
    ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap');
-
 :root {
   --bg-royal-top: #0c2b7a;
   --bg-royal-bot: #051238;
@@ -1918,6 +1916,24 @@ body.in-game .screen-container {
   font-weight: 800;
   color: var(--gold);
   margin-bottom: 2px;
+}
+
+.offline-banner {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(217, 119, 6, 0.96);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #fef08a;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  z-index: 450;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 #confettiCanvas {
